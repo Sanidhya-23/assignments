@@ -1,0 +1,226 @@
+STEP 1 — Login to Salesforce
+
+Open:
+
+Salesforce Login
+
+Login.
+
+STEP 2 — Open Setup
+
+Click:
+
+Gear Icon → Setup
+STEP 3 — Open Object Manager
+
+Search:
+
+Object Manager
+PART 1 — CREATE CUSTOM OBJECT
+STEP 4 — Create Customer Object
+
+Click:
+
+Create → Custom Object
+
+Fill:
+
+Property	Value
+Label	Customer
+Plural Label	Customers
+Record Name	Emp Name
+
+Click:
+
+Save
+PART 2 — CREATE FIELDS
+STEP 5 — Create Employee ID Field
+
+Open:
+
+Fields & Relationships
+
+Click:
+
+New
+
+Select:
+
+Number
+
+Click:
+
+Next
+
+Field Label:
+
+Emp_ID
+
+Save.
+
+STEP 6 — Create Email Field
+
+Click:
+
+New
+
+Select:
+
+Email
+
+Field Label:
+
+Email
+
+Save.
+
+STEP 7 — Create Birth Date Field
+
+Click:
+
+New
+
+Select:
+
+Date
+
+Field Label:
+
+Birth_Date
+
+Save.
+
+STEP 8 — Create Department Field
+
+Click:
+
+New
+
+Select:
+
+Text
+
+Field Label:
+
+Department
+
+Save.
+
+PART 3 — CREATE CONSOLE-BASED APEX PROGRAM
+STEP 9 — Open Developer Console
+
+Click:
+
+Gear Icon → Developer Console
+STEP 10 — Open Execute Anonymous Window
+
+Click:
+
+Debug → Open Execute Anonymous Window
+
+Shortcut:
+
+CTRL + E
+STEP 11 — Paste Apex Program
+
+Paste:
+
+Integer choice = 1;
+
+while(choice != 0){
+
+    System.debug('===== BANK ACCOUNT SYSTEM =====');
+
+    System.debug('1. Insert Customer');
+
+    System.debug('2. View Customers');
+
+    System.debug('0. Exit');
+
+    if(choice == 1){
+
+        Customer__c cust = new Customer__c();
+
+        cust.Name = 'Rahul Sharma';
+
+        cust.Emp_ID__c = 101;
+
+        cust.Email__c = 'rahul@gmail.com';
+
+        cust.Birth_Date__c =
+        Date.newInstance(2000,5,20);
+
+        cust.Department__c = 'Finance';
+
+        insert cust;
+
+        System.debug(
+            'Customer Record Inserted Successfully'
+        );
+    }
+
+    if(choice == 2){
+
+        List<Customer__c> custList =
+
+        [SELECT Name,
+                Emp_ID__c,
+                Email__c,
+                Birth_Date__c,
+                Department__c
+
+         FROM Customer__c];
+
+        for(Customer__c c : custList){
+
+            System.debug('Emp Name: ' + c.Name);
+
+            System.debug('Emp ID: ' + c.Emp_ID__c);
+
+            System.debug('Email: ' + c.Email__c);
+
+            System.debug(
+                'Birth Date: ' + c.Birth_Date__c
+            );
+
+            System.debug(
+                'Department: ' + c.Department__c
+            );
+        }
+    }
+
+    choice = 0;
+}
+STEP 12 — Execute Program
+
+Click:
+
+Execute
+STEP 13 — Open Logs
+
+After execution:
+
+Click:
+
+Logs
+
+Open latest log.
+
+STEP 14 — View Output
+
+Search:
+
+USER_DEBUG
+
+You will see:
+
+menu
+inserted customer
+customer details
+STEP 15 — Verify Records
+
+Open:
+
+App Launcher → Customers
+
+View stored records.

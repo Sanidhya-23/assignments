@@ -1,0 +1,180 @@
+STEP 3 — Create AWS Account
+
+Go to:
+
+Amazon AWS
+
+Create free tier account.
+
+STEP 4 — Open AWS Console
+
+Open:
+
+AWS Console
+
+Search:
+
+EC2
+
+Open Amazon EC2
+
+STEP 5 — Create First Ubuntu Server
+
+Click:
+
+Launch Instance
+Configure Instance
+Name
+server-1
+Operating System
+
+Choose:
+
+Ubuntu Server 24.04 LTS
+Instance Type
+t2.micro
+
+(free tier)
+
+STEP 6 — Create Key Pair
+
+Click:
+
+Create new key pair
+
+Name:
+
+cloudkey
+
+Type:
+
+RSA
+
+Format:
+
+.pem
+
+Download it.
+
+STEP 7 — Network Settings
+
+Allow:
+
+SSH
+Port 22
+
+Source:
+
+My IP
+STEP 8 — Launch Instance
+
+Click:
+
+Launch Instance
+STEP 9 — Create Second Server
+
+Repeat same steps.
+
+Name:
+
+server-2
+
+Use SAME key:
+
+cloudkey.pem
+STEP 10 — Open Downloads Folder in Git Bash
+
+Suppose your Windows username is:
+
+Samrudhi
+
+Command:
+
+cd /c/Users/Samrudhi/Downloads
+
+Check file:
+
+ls
+
+You should see:
+
+cloudkey.pem
+STEP 11 — Set PEM Permission
+
+VERY IMPORTANT:
+
+chmod 400 cloudkey.pem
+STEP 12 — Connect to Server-1
+
+Copy Public IP from AWS.
+
+Example:
+
+13.233.xxx.xxx
+
+Connect:
+
+ssh -i cloudkey.pem ubuntu@PUBLIC_IP
+
+First time type:
+
+yes
+
+You are now inside Ubuntu cloud server.
+
+STEP 13 — Create Sample File
+
+Inside server-1:
+
+echo "Hello from Server 1" > testfile.txt
+
+Check:
+
+cat testfile.txt
+
+STEP 15 — Copy PEM Key to Server-1
+
+Open NEW local Git Bash terminal in VS Code.
+
+Run:
+
+scp -i cloudkey.pem cloudkey.pem ubuntu@SERVER1_PUBLIC_IP:/home/ubuntu/
+
+STEP 16 — Login Again to Server-1
+ssh -i cloudkey.pem ubuntu@SERVER1_PUBLIC_IP
+STEP 17 — Secure the PEM File
+
+Inside server-1:
+
+chmod 400 cloudkey.pem
+STEP 18 — Get Private IP of Server-2
+
+In AWS EC2 dashboard:
+
+copy PRIVATE IP
+
+STEP 19 — Secure File Transfer
+
+Inside server-1:
+
+scp -i cloudkey.pem testfile.txt ubuntu@SERVER2_PRIVATE_IP:/home/ubuntu/
+
+File securely transferred.
+
+STEP 20 — Verify on Server-2
+
+From local Git Bash:
+
+ssh -i cloudkey.pem ubuntu@SERVER2_PUBLIC_IP
+
+Check:
+
+ls
+
+Open file:
+
+cat testfile.txt
+
+Output:
+
+Hello from Server 1

@@ -1,0 +1,396 @@
+PART 1 — CREATE STUDENT OBJECT
+STEP 1 — Login to Salesforce
+
+Open:
+
+Salesforce Login
+
+Login.
+
+STEP 2 — Open Setup
+
+Click:
+
+Gear Icon → Setup
+STEP 3 — Open Object Manager
+
+Search:
+
+Object Manager
+STEP 4 — Create Student Object
+
+Click:
+
+Create → Custom Object
+
+Fill:
+
+Property	Value
+Label	Student
+Plural Label	Students
+Record Name	Student Name
+
+Save.
+
+STEP 5 — Create Roll Number Field
+
+Open:
+
+Fields & Relationships
+
+Click:
+
+New
+
+Select:
+
+Number
+
+Field Label:
+
+Roll_Number
+
+Save.
+
+STEP 6 — Create Marks Field
+
+Click:
+
+New
+
+Select:
+
+Number
+
+Field Label:
+
+Marks
+
+Save.
+
+STEP 7 — Create Email Field
+
+Click:
+
+New
+
+Select:
+
+Email
+
+Field Label:
+
+Email
+
+Save.
+
+PART 2 — CREATE FACULTY OBJECT
+STEP 8 — Create Faculty Object
+
+Go to:
+
+Object Manager
+
+Click:
+
+Create → Custom Object
+
+Fill:
+
+Property	Value
+Label	Faculty
+Plural Label	Faculties
+Record Name	Faculty Name
+
+Save.
+
+STEP 9 — Create Faculty ID Field
+
+Open:
+
+Fields & Relationships
+
+Click:
+
+New
+
+Select:
+
+Number
+
+Field Label:
+
+Faculty_ID
+
+Save.
+
+STEP 10 — Create Salary Field
+
+Click:
+
+New
+
+Select:
+
+Currency
+
+Field Label:
+
+Salary
+
+Save.
+
+STEP 11 — Create Department Field
+
+Click:
+
+New
+
+Select:
+
+Picklist
+
+Field Label:
+
+Department
+
+Values:
+
+IT
+HR
+Science
+Commerce
+
+Save.
+
+STEP 12 — Create Joining Date Field
+
+Click:
+
+New
+
+Select:
+
+Date
+
+Field Label:
+
+Joining_Date
+
+Save.
+
+PART 3 — STUDENT VALIDATION RULES
+STEP 13 — Open Student Validation Rules
+
+Open:
+
+Student → Validation Rules
+
+Click:
+
+New
+STEP 14 — Marks Validation
+
+Rule Name:
+
+Marks_Validation
+
+Formula:
+
+OR(Marks__c < 0, Marks__c > 100)
+
+Error Message:
+
+Marks should be between 0 and 100
+
+Save.
+
+STEP 15 — Roll Number Validation
+
+Click:
+
+New
+
+Rule Name:
+
+Roll_Number_Validation
+
+Formula:
+
+Roll_Number__c <= 0
+
+Error Message:
+
+Roll Number must be greater than 0
+
+Save.
+
+STEP 16 — Student Name Validation
+
+Click:
+
+New
+
+Rule Name:
+
+Student_Name_Validation
+
+Formula:
+
+ISBLANK(Name)
+
+Error Message:
+
+Student Name cannot be blank
+
+Save.
+
+PART 4 — FACULTY VALIDATION RULES
+STEP 17 — Open Faculty Validation Rules
+
+Open:
+
+Faculty → Validation Rules
+
+Click:
+
+New
+STEP 18 — Faculty Name Validation
+
+Rule Name:
+
+Faculty_Name_Validation
+
+Formula:
+
+LEN(Name) < 3
+
+Error Message:
+
+Faculty Name must contain at least 3 characters
+
+Save.
+
+STEP 19 — Faculty ID Validation
+
+Click:
+
+New
+
+Rule Name:
+
+Faculty_ID_Validation
+
+Formula:
+
+Faculty_ID__c <= 0
+
+Error Message:
+
+Faculty ID must be greater than 0
+
+Save.
+
+STEP 20 — Salary Validation
+
+Click:
+
+New
+
+Rule Name:
+
+Salary_Validation
+
+Formula:
+
+OR(Salary__c < 10000, Salary__c > 500000)
+
+Error Message:
+
+Salary must be between 10000 and 500000
+
+Save.
+
+STEP 21 — Department Validation
+
+Click:
+
+New
+
+Rule Name:
+
+Department_Validation
+
+Formula:
+
+ISBLANK(TEXT(Department__c))
+
+Error Message:
+
+Select Department
+
+Save.
+
+STEP 22 — Joining Date Validation
+
+Click:
+
+New
+
+Rule Name:
+
+Joining_Date_Validation
+
+Formula:
+
+Joining_Date__c > TODAY()
+
+Error Message:
+
+Joining Date cannot be future date
+
+Save.
+
+PART 5 — CREATE LIGHTNING APP
+STEP 23 — Open App Launcher
+
+Click:
+
+9-dot App Launcher
+STEP 24 — Open Lightning App Builder
+
+Search:
+
+Lightning App Builder
+STEP 25 — Create App Page
+
+Click:
+
+New → App Page
+
+Name:
+
+CollegeManagement
+
+Finish.
+
+STEP 26 — Activate Page
+
+Click:
+
+Save → Activate
+STEP 27 — Test Student Records
+
+Open:
+
+App Launcher → Students
+
+Create student records and test validations.
+
+STEP 28 — Test Faculty Records
+
+Open:
+
+App Launcher → Faculties
+
+Create faculty records and test validations.

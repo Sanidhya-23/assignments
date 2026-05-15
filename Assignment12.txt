@@ -1,0 +1,262 @@
+PART 2 — CREATE AWS ACCOUNT
+
+Open:
+
+Amazon AWS
+
+Create free tier account.
+
+PART 3 — OPEN EC2 DASHBOARD
+
+Open:
+
+AWS Console
+
+Search:
+
+EC2
+
+Open Amazon EC2
+
+PART 4 — CREATE UBUNTU SERVER
+
+Click:
+
+Launch Instance
+Configure Instance
+Setting	Value
+Name	static-website
+OS	Ubuntu Server 24.04 LTS
+Type	t2.micro
+PART 5 — CREATE KEY PAIR
+
+Click:
+
+Create new key pair
+
+Fill:
+
+Option	Value
+Name	domainkey
+Type	RSA
+Format	.pem
+
+Download:
+
+domainkey.pem
+PART 6 — CONFIGURE NETWORK SETTINGS
+
+Allow:
+
+Type	Port
+SSH	22
+HTTP	80
+
+Source:
+
+Anywhere
+
+Purpose:
+
+SSH → remote access
+HTTP → website public access
+PART 7 — LAUNCH INSTANCE
+
+Click:
+
+Launch Instance
+PART 8 — OPEN DOWNLOADS FOLDER IN GIT BASH
+cd /c/Users/YOUR_USERNAME/Downloads
+
+Example:
+
+cd /c/Users/Samrudhi/Downloads
+PART 9 — CHECK PEM FILE
+ls
+
+You should see:
+
+domainkey.pem
+PART 10 — SET KEY PERMISSION
+chmod 400 domainkey.pem
+
+Purpose:
+
+secures private key
+PART 11 — CONNECT TO UBUNTU SERVER
+
+Copy Public IP from AWS.
+
+Example:
+
+13.233.xxx.xxx
+
+Connect:
+
+ssh -i domainkey.pem ubuntu@PUBLIC_IP
+
+Example:
+
+ssh -i domainkey.pem ubuntu@13.233.45.22
+
+Type:
+
+yes
+
+Now connected to Ubuntu server.
+
+PART 12 — UPDATE SERVER
+sudo apt update
+PART 13 — INSTALL APACHE WEB SERVER
+sudo apt install apache2 -y
+
+Apache hosts website files.
+
+PART 14 — START APACHE
+sudo systemctl start apache2
+PART 15 — ENABLE APACHE
+sudo systemctl enable apache2
+
+Purpose:
+
+automatically starts after reboot
+PART 16 — TEST PUBLIC ACCESS
+
+Open browser:
+
+http://YOUR_PUBLIC_IP
+
+Example:
+
+http://13.233.45.22
+
+You should see:
+
+Apache2 Ubuntu Default Page
+
+Your server is publicly accessible now.
+
+PART 17 — GO TO WEBSITE DIRECTORY
+
+Inside Ubuntu server:
+
+cd /var/www/html
+
+Check files:
+
+ls
+
+You will see:
+
+index.html
+PART 18 — REMOVE DEFAULT PAGE
+sudo rm index.html
+PART 19 — CREATE YOUR WEBSITE
+sudo nano index.html
+
+Paste this:
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cloud Website</title>
+</head>
+<body>
+    <h1>Welcome to My Static Website</h1>
+    <h2>Hosted on AWS Ubuntu Server</h2>
+</body>
+</html>
+
+Save:
+
+CTRL + O
+
+Press:
+
+Enter
+
+Exit:
+
+CTRL + X
+PART 20 — VIEW WEBSITE
+
+Open browser:
+
+http://YOUR_PUBLIC_IP
+
+Your website is now live publicly.
+
+PART 21 — OPTIONAL DOMAIN NAME SETUP
+
+Instead of Public IP, you can connect a domain.
+
+Example:
+
+www.mywebsite.com
+PART 22 — BUY DOMAIN
+
+You can buy domain from:
+
+GoDaddy
+Namecheap
+
+Example domain:
+
+samrudhiwebsite.com
+PART 23 — CONNECT DOMAIN TO AWS SERVER
+
+In domain provider dashboard:
+
+open DNS Management
+add A Record
+
+Fill:
+
+Type	Name	Value
+A	@	YOUR_PUBLIC_IP
+
+Example:
+
+Type	Name	Value
+A	@	13.233.45.22
+
+Save changes.
+
+PART 24 — WAIT FOR DNS PROPAGATION
+
+Usually takes:
+
+5 minutes to few hours
+
+Then domain opens your website.
+
+PART 25 — UPDATE WEBSITE REMOTELY
+
+Anytime update website:
+
+Connect server:
+
+ssh -i domainkey.pem ubuntu@PUBLIC_IP
+
+Go to website folder:
+
+cd /var/www/html
+
+Edit website:
+
+sudo nano index.html
+
+Save:
+
+CTRL + O
+
+Exit:
+
+CTRL + X
+
+Refresh browser.
+
+PART 26 — CHECK APACHE STATUS
+sudo systemctl status apache2
+PART 27 — RESTART APACHE
+sudo systemctl restart apache2

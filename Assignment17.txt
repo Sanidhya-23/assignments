@@ -1,0 +1,206 @@
+STEP 1 — Login to Salesforce
+
+Open:
+
+Salesforce Login
+
+Login.
+
+STEP 2 — Open Setup
+
+Click:
+
+Gear Icon → Setup
+STEP 3 — Open Object Manager
+
+Search:
+
+Object Manager
+PART 1 — CREATE CUSTOM OBJECT
+STEP 4 — Create Employee Object
+
+Click:
+
+Create → Custom Object
+
+Fill:
+
+Property	Value
+Label	Employee
+Plural Label	Employees
+Record Name	Emp Name
+
+Click:
+
+Save
+PART 2 — CREATE FIELDS
+STEP 5 — Create Employee ID Field
+
+Open:
+
+Fields & Relationships
+
+Click:
+
+New
+
+Select:
+
+Number
+
+Click:
+
+Next
+
+Field Label:
+
+Emp_ID
+
+Save.
+
+STEP 6 — Create Email Field
+
+Click:
+
+New
+
+Select:
+
+Email
+
+Field Label:
+
+Email
+
+Save.
+
+STEP 7 — Create Birth Date Field
+
+Click:
+
+New
+
+Select:
+
+Date
+
+Field Label:
+
+Birth_Date
+
+Save.
+
+STEP 8 — Create Department Field
+
+Click:
+
+New
+
+Select:
+
+Text
+
+Field Label:
+
+Department
+
+Save.
+
+PART 3 — CREATE CONSOLE PROGRAM
+STEP 9 — Open Developer Console
+
+Click:
+
+Gear Icon → Developer Console
+STEP 10 — Open Execute Anonymous Window
+
+Click:
+
+Debug → Open Execute Anonymous Window
+STEP 11 — Paste Apex Console Code
+
+Paste:
+
+Integer choice = 1;
+
+while(choice != 0){
+
+    System.debug('===== EMPLOYEE MANAGEMENT SYSTEM =====');
+    System.debug('1. Insert Employee');
+    System.debug('2. View Employees');
+    System.debug('0. Exit');
+
+    if(choice == 1){
+
+        Employee__c emp = new Employee__c();
+
+        emp.Name = 'Rahul Sharma';
+        emp.Emp_ID__c = 101;
+        emp.Email__c = 'rahul@gmail.com';
+        emp.Birth_Date__c = Date.newInstance(2001,5,15);
+        emp.Department__c = 'IT';
+
+        insert emp;
+
+        System.debug('Employee Record Inserted Successfully');
+    }
+
+    if(choice == 2){
+
+        List<Employee__c> empList =
+
+        [SELECT Name,
+                Emp_ID__c,
+                Email__c,
+                Birth_Date__c,
+                Department__c
+
+         FROM Employee__c];
+
+        for(Employee__c e : empList){
+
+            System.debug('Emp Name: ' + e.Name);
+
+            System.debug('Emp ID: ' + e.Emp_ID__c);
+
+            System.debug('Email: ' + e.Email__c);
+
+            System.debug('Birth Date: ' + e.Birth_Date__c);
+
+            System.debug('Department: ' + e.Department__c);
+        }
+    }
+
+    choice = 0;
+}
+STEP 12 — Execute Program
+
+Click:
+
+Execute
+STEP 13 — Open Logs
+
+Click:
+
+Logs
+
+Open latest log.
+
+STEP 14 — View Output
+
+Search:
+
+USER_DEBUG
+
+You will see:
+
+menu
+inserted employee
+employee records
+STEP 15 — Verify Employee Records
+
+Open:
+
+App Launcher → Employees
+
+View stored records.

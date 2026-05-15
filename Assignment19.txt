@@ -1,0 +1,222 @@
+STEP 1 — Login to Salesforce
+
+Open:
+
+Salesforce Login
+
+Login.
+
+STEP 2 — Open Setup
+
+Click:
+
+Gear Icon → Setup
+STEP 3 — Open Object Manager
+
+Search:
+
+Object Manager
+PART 1 — CREATE CUSTOM OBJECT
+STEP 4 — Create Product Inventory Object
+
+Click:
+
+Create → Custom Object
+
+Fill:
+
+Property	Value
+Label	Product Inventory
+Plural Label	Product Inventories
+Record Name	Product Name
+
+Click:
+
+Save
+PART 2 — CREATE FIELDS
+STEP 5 — Create Serial Number Field
+
+Open:
+
+Fields & Relationships
+
+Click:
+
+New
+
+Select:
+
+Number
+
+Click:
+
+Next
+
+Field Label:
+
+Serial_No
+
+Save.
+
+STEP 6 — Create Manufacture Date Field
+
+Click:
+
+New
+
+Select:
+
+Date
+
+Field Label:
+
+Manufacture_Date
+
+Save.
+
+STEP 7 — Create Expiry Date Field
+
+Click:
+
+New
+
+Select:
+
+Date
+
+Field Label:
+
+Expiry_Date
+
+Save.
+
+PART 3 — CREATE APEX CONTROLLER
+STEP 8 — Open Developer Console
+
+Click:
+
+Gear Icon → Developer Console
+STEP 9 — Create Apex Class
+
+Click:
+
+File → New → Apex Class
+
+Name:
+
+ProductController
+STEP 10 — Paste Apex Code
+
+Paste:
+
+public class ProductController {
+
+    public Product_Inventory__c productObj {get; set;}
+
+    public ProductController(){
+
+        productObj = new Product_Inventory__c();
+    }
+
+    public void saveProduct(){
+
+        insert productObj;
+
+        ApexPages.addMessage(
+            new ApexPages.Message(
+                ApexPages.Severity.CONFIRM,
+                'Product Record Saved Successfully'
+            )
+        );
+
+        productObj = new Product_Inventory__c();
+    }
+}
+
+Save:
+
+CTRL + S
+PART 4 — CREATE VISUALFORCE PAGE
+STEP 11 — Create Visualforce Page
+
+Click:
+
+File → New → Visualforce Page
+
+Name:
+
+ProductPage
+STEP 12 — Paste Visualforce Code
+
+Paste:
+
+<apex:page controller="ProductController">
+
+    <apex:form>
+
+        <apex:pageBlock title="Product Inventory Form">
+
+            <apex:pageMessages />
+
+            <apex:pageBlockSection columns="1">
+
+                <apex:inputField
+                    value="{!productObj.Name}" />
+
+                <apex:inputField
+                    value="{!productObj.Serial_No__c}" />
+
+                <apex:inputField
+                    value="{!productObj.Manufacture_Date__c}" />
+
+                <apex:inputField
+                    value="{!productObj.Expiry_Date__c}" />
+
+            </apex:pageBlockSection>
+
+            <apex:commandButton
+                value="Save Product"
+                action="{!saveProduct}" />
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>
+
+Save:
+
+CTRL + S
+PART 5 — RUN APPLICATION
+STEP 13 — Run Visualforce Page
+
+Open browser URL:
+
+/apex/ProductPage
+
+Example:
+
+https://yourdomain.my.salesforce.com/apex/ProductPage
+STEP 14 — Test Application
+
+Enter:
+
+Product Name
+Serial No
+Manufacture Date
+Expiry Date
+
+Click:
+
+Save Product
+
+Message appears:
+
+Product Record Saved Successfully
+STEP 15 — View Saved Records
+
+Open:
+
+App Launcher → Product Inventories
+
+View all records.

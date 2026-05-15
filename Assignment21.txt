@@ -1,0 +1,129 @@
+STEP 1 — Login to Salesforce
+
+Open:
+
+Salesforce Login
+
+Login.
+
+STEP 2 — Open Developer Console
+
+Click:
+
+Gear Icon → Developer Console
+STEP 3 — Open Execute Anonymous Window
+
+Click:
+
+Debug → Open Execute Anonymous Window
+
+Shortcut:
+
+CTRL + E
+PART 1 — EMAIL PROGRAM WITHOUT ATTACHMENT
+STEP 4 — Paste Apex Code
+
+Paste:
+
+Messaging.SingleEmailMessage mail =
+new Messaging.SingleEmailMessage();
+
+mail.setToAddresses(
+    new String[] {'yourgmail@gmail.com'}
+);
+
+mail.setSubject(
+    'Salesforce Email Notification'
+);
+
+mail.setPlainTextBody(
+    'Hello, this email is sent using Apex Program.'
+);
+
+Messaging.sendEmail(
+    new Messaging.SingleEmailMessage[] {mail}
+);
+
+System.debug(
+    'Email Sent Successfully'
+);
+
+Replace:
+
+yourgmail@gmail.com
+
+with your email.
+
+STEP 5 — Execute Program
+
+Click:
+
+Execute
+STEP 6 — Check Mail
+
+Open Gmail inbox.
+
+You will receive email.
+
+PART 2 — EMAIL PROGRAM WITH ATTACHMENT
+STEP 7 — Open Execute Anonymous Again
+
+Click:
+
+Debug → Open Execute Anonymous Window
+STEP 8 — Paste Attachment Code
+
+Paste:
+
+Messaging.SingleEmailMessage mail =
+new Messaging.SingleEmailMessage();
+
+mail.setToAddresses(
+    new String[] {'yourgmail@gmail.com'}
+);
+
+mail.setSubject(
+    'Salesforce Email With Attachment'
+);
+
+mail.setPlainTextBody(
+    'Hello, this email contains attachment.'
+);
+
+Messaging.EmailFileAttachment attach =
+new Messaging.EmailFileAttachment();
+
+attach.setFileName('sample.txt');
+
+attach.setBody(
+    Blob.valueOf('This is sample attachment file.')
+);
+
+mail.setFileAttachments(
+    new Messaging.EmailFileAttachment[] {attach}
+);
+
+Messaging.sendEmail(
+    new Messaging.SingleEmailMessage[] {mail}
+);
+
+System.debug(
+    'Email With Attachment Sent Successfully'
+);
+
+Replace email with your email ID.
+
+STEP 9 — Execute Program
+
+Click:
+
+Execute
+STEP 10 — Verify Attachment
+
+Open Gmail inbox.
+
+Check:
+
+attachment file
+subject
+message body

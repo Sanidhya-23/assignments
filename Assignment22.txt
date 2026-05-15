@@ -1,0 +1,184 @@
+STEP 1 — Login to Salesforce
+
+Open:
+
+Salesforce Login
+
+Login.
+
+STEP 2 — Open Developer Console
+
+Click:
+
+Gear Icon → Developer Console
+STEP 3 — Create Apex Class
+
+Click:
+
+File → New → Apex Class
+
+Name:
+
+EmailController
+STEP 4 — Paste Apex Controller Code
+
+Paste:
+
+public class EmailController {
+
+    public String toEmail {get; set;}
+    public String subject {get; set;}
+    public String body {get; set;}
+
+    public Blob fileBody {get; set;}
+    public String fileName {get; set;}
+
+    public PageReference sendMail() {
+
+        if(toEmail == null || !toEmail.contains('@')){
+
+            ApexPages.addMessage(
+                new ApexPages.Message(
+                    ApexPages.Severity.ERROR,
+                    'Invalid Email ID'
+                )
+            );
+
+            return null;
+        }
+
+        Messaging.SingleEmailMessage mail =
+        new Messaging.SingleEmailMessage();
+
+        mail.setToAddresses(
+            new String[] {toEmail}
+        );
+
+        mail.setSubject(subject);
+
+        mail.setPlainTextBody(body);
+
+        if(fileBody != null){
+
+            Messaging.EmailFileAttachment attach =
+            new Messaging.EmailFileAttachment();
+
+            attach.setFileName(fileName);
+
+            attach.setBody(fileBody);
+
+            mail.setFileAttachments(
+                new Messaging.EmailFileAttachment[] {attach}
+            );
+        }
+
+        Messaging.sendEmail(
+            new Messaging.SingleEmailMessage[] {mail}
+        );
+
+        ApexPages.addMessage(
+            new ApexPages.Message(
+                ApexPages.Severity.CONFIRM,
+                'Email Sent Successfully'
+            )
+        );
+
+        return null;
+    }
+}
+
+Save:
+
+CTRL + S
+STEP 5 — Create Visualforce Page
+
+Click:
+
+File → New → Visualforce Page
+
+Name:
+
+EmailPage
+STEP 6 — Paste Visualforce Code
+
+Paste:
+
+<apex:page controller="EmailController">
+
+    <apex:form enctype="multipart/form-data">
+
+        <apex:pageBlock title="Email Notification System">
+
+            <apex:pageMessages />
+
+            <apex:pageBlockSection columns="1">
+
+                <apex:inputText
+                    value="{!toEmail}"
+                    label="Recipient Email" />
+
+                <apex:inputText
+                    value="{!subject}"
+                    label="Subject" />
+
+                <apex:inputTextarea
+                    value="{!body}"
+                    label="Message Body" />
+
+                <apex:inputFile
+                    value="{!fileBody}"
+                    filename="{!fileName}" />
+
+            </apex:pageBlockSection>
+
+            <apex:commandButton
+                value="Send Email"
+                action="{!sendMail}" />
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>
+
+Save:
+
+CTRL + S
+STEP 7 — Run Application
+
+Open URL:
+
+/apex/EmailPage
+
+Example:
+
+https://yourdomain.my.salesforce.com/apex/EmailPage
+STEP 8 — Test Valid Email
+
+Enter:
+
+Recipient Email
+Subject
+Message
+Optional attachment
+
+Click:
+
+Send Email
+
+Message appears:
+
+Email Sent Successfully
+STEP 9 — Test Invalid Email
+
+Enter:
+
+abc123
+
+Click:
+
+Send Email
+
+Error appears:
+
+Invalid Email ID

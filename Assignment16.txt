@@ -1,0 +1,222 @@
+STEP 1 — Login to Salesforce
+
+Open:
+
+Salesforce Login
+
+Login.
+
+STEP 2 — Open Setup
+
+Click:
+
+Gear Icon → Setup
+STEP 3 — Open Object Manager
+
+Search:
+
+Object Manager
+PART 1 — CREATE CUSTOM OBJECT
+STEP 4 — Create Student Object
+
+Click:
+
+Create → Custom Object
+
+Fill:
+
+Property	Value
+Label	Student
+Plural Label	Students
+Record Name	Student Name
+
+Click:
+
+Save
+PART 2 — CREATE FIELDS
+STEP 5 — Create Roll Number Field
+
+Open:
+
+Fields & Relationships
+
+Click:
+
+New
+
+Select:
+
+Number
+
+Click:
+
+Next
+
+Field Label:
+
+Roll_No
+
+Save.
+
+STEP 6 — Create Class Field
+
+Click:
+
+New
+
+Select:
+
+Text
+
+Field Label:
+
+Class
+
+Save.
+
+STEP 7 — Create Mobile Number Field
+
+Click:
+
+New
+
+Select:
+
+Phone
+
+Field Label:
+
+Mobile_No
+
+Save.
+
+PART 3 — CREATE APEX CONTROLLER
+STEP 8 — Open Developer Console
+
+Click:
+
+Gear Icon → Developer Console
+STEP 9 — Create Apex Class
+
+Click:
+
+File → New → Apex Class
+
+Name:
+
+StudentController
+STEP 10 — Paste Apex Code
+
+Paste:
+
+public class StudentController {
+
+    public Student__c studentObj {get; set;}
+
+    public StudentController(){
+
+        studentObj = new Student__c();
+    }
+
+    public void saveStudent(){
+
+        insert studentObj;
+
+        ApexPages.addMessage(
+            new ApexPages.Message(
+                ApexPages.Severity.CONFIRM,
+                'Student Record Saved Successfully'
+            )
+        );
+
+        studentObj = new Student__c();
+    }
+}
+
+Save:
+
+CTRL + S
+PART 4 — CREATE VISUALFORCE PAGE
+STEP 11 — Create Visualforce Page
+
+Click:
+
+File → New → Visualforce Page
+
+Name:
+
+StudentPage
+STEP 12 — Paste Visualforce Code
+
+Paste:
+
+<apex:page controller="StudentController">
+
+    <apex:form>
+
+        <apex:pageBlock title="Student Record Form">
+
+            <apex:pageMessages />
+
+            <apex:pageBlockSection columns="1">
+
+                <apex:inputField
+                    value="{!studentObj.Name}" />
+
+                <apex:inputField
+                    value="{!studentObj.Roll_No__c}" />
+
+                <apex:inputField
+                    value="{!studentObj.Class__c}" />
+
+                <apex:inputField
+                    value="{!studentObj.Mobile_No__c}" />
+
+            </apex:pageBlockSection>
+
+            <apex:commandButton
+                value="Save Student"
+                action="{!saveStudent}" />
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>
+
+Save:
+
+CTRL + S
+PART 5 — RUN APPLICATION
+STEP 13 — Run Visualforce Page
+
+Open browser URL:
+
+/apex/StudentPage
+
+Example:
+
+https://yourdomain.my.salesforce.com/apex/StudentPage
+STEP 14 — Test Application
+
+Enter:
+
+Student Name
+Roll No
+Class
+Mobile No
+
+Click:
+
+Save Student
+
+Message appears:
+
+Student Record Saved Successfully
+STEP 15 — View Saved Records
+
+Open:
+
+App Launcher → Students
+
+View all records.
