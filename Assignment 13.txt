@@ -1,0 +1,300 @@
+STEP 1 — OPEN GIT BASH
+
+Inside your desired folder.
+
+Example:
+
+cd /c/Users/91898/Pictures/CC
+
+Check location:
+
+pwd
+STEP 2 — CLONE REPO
+
+Run:
+
+git clone https://github.com/aayush301/MERN-task-manager.git
+
+Go inside:
+
+cd MERN-task-manager
+
+Check files:
+
+ls
+
+You should see:
+
+backend
+frontend
+package.json
+STEP 3 — INSTALL ALL PACKAGES
+
+Run:
+
+npm run install-all
+
+Wait until installation completes.
+
+STEP 4 — CREATE MONGODB DATABASE
+
+Open:
+
+MongoDB Atlas
+
+Create Free Cluster
+
+Click:
+
+Build a Database
+
+Choose:
+
+FREE
+
+Create cluster.
+
+STEP 5 — CREATE DATABASE USER
+
+Left sidebar:
+
+Database Access
+
+Click:
+
+Add New Database User
+
+Example:
+
+Field	Value
+Username	admin
+Password	admin123
+
+Click:
+
+Create User
+STEP 6 — ALLOW NETWORK ACCESS
+
+Left sidebar:
+
+Network Access
+
+Click:
+
+ADD IP ADDRESS
+
+Then:
+
+ALLOW ACCESS FROM ANYWHERE
+
+Confirm.
+
+You should see:
+
+0.0.0.0/0
+STEP 7 — COPY MONGODB URL
+
+Go:
+
+Database
+
+Click:
+
+Connect
+
+Click:
+
+Drivers
+
+Copy connection string.
+
+Example:
+
+mongodb+srv://admin:admin123@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+
+Modify it:
+
+mongodb+srv://admin:admin123@cluster0.xxxxx.mongodb.net/taskmanager?retryWrites=true&w=majority
+
+STEP 8 — CREATE .env
+
+Go backend:
+
+cd backend
+
+Create file:
+
+touch .env
+
+Open:
+
+nano .env
+
+Paste:
+
+PORT=5000
+MONGODB_URL=YOUR_MONGODB_URL
+ACCESS_TOKEN_SECRET=mysecretkey
+
+Example:
+
+PORT= 5000
+MONGODB_URL=mongodb+srv://admin123:admin123@cluster0.sg61xal.mongodb.net/?appName=Cluster0
+ACCESS_TOKEN_SECRET=hjbwejfoqwj
+
+
+Save:
+
+CTRL + O
+ENTER
+CTRL + X
+
+STEP 9 — RUN PROJECT LOCALLY
+
+Back to Git Bash.
+
+Go project root:
+
+cd ..
+
+Run:
+
+npm run dev
+
+STEP 10 — TEST
+
+Open browser:
+
+http://localhost:3000
+
+Test:
+
+Signup
+Login
+Create task
+Delete task
+
+If all works:
+✅ local setup completed.
+
+NOW DEPLOY TO AWS
+
+STEP 11 — CREATE EC2 INSTANCE
+
+AWS Console →
+Search:
+
+EC2
+
+Click:
+
+Launch Instance
+Configure
+Setting	Value
+Name	task-manager
+OS	Ubuntu
+Type	t2.micro
+
+Enable:
+
+SSH
+HTTP
+HTTPS
+
+Create/download .pem.
+
+Launch instance.
+
+STEP 12 — CONNECT TO EC2
+
+Open Git Bash.
+
+Go Downloads:
+
+cd ~/Downloads
+
+Permission:
+
+chmod 400 task-key.pem
+
+SSH:
+
+ssh -i task-key.pem ubuntu@YOUR_PUBLIC_IP
+
+Type:
+
+yes
+
+STEP 13 — INSTALL NODEJS
+
+Inside Ubuntu:
+
+sudo apt update
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+
+Check:
+
+node -v
+npm -v
+
+STEP 14 — INSTALL GIT
+sudo apt install git -y
+
+STEP 15 — CLONE PROJECT ON EC2
+git clone YOUR_GITHUB_REPO
+
+Go inside:
+
+cd MERN-task-manager
+
+STEP 16 — INSTALL PACKAGES
+npm run install-all
+
+STEP 17 — CREATE .env ON EC2
+cd backend
+nano .env
+
+Paste:
+
+PORT= 5000
+MONGODB_URL=mongodb+srv://admin123:admin123@cluster0.sg61xal.mongodb.net/?appName=Cluster0
+ACCESS_TOKEN_SECRET=hjbwejfoqwj
+
+Save.
+
+STEP 18 — RUN PROJECT ON EC2
+
+Go root:
+
+cd ..
+
+Run:
+
+npm run dev
+STEP 22 — OPEN PORTS
+
+AWS →
+EC2 →
+Security Groups →
+Inbound Rules
+
+Add:
+
+Type	Port
+Custom TCP	3000
+Custom TCP	5000
+
+Source:
+
+Anywhere
+
+Save.
+
+STEP 19 — OPEN WEBSITE
+
+Browser:
+
+http://YOUR_PUBLIC_IP:3000
+
+Your MERN app is live on AWS.
